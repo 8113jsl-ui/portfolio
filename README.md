@@ -59,7 +59,7 @@ LLM·RAG부터 Python 객체지향, 네트워크, FastAPI 백엔드까지<br>
 | **막힌 곳** | 추가 문제 2·3에서 출력은 맞았지만 자식 생성자에서 `super().__init__(name)`을 빼먹어 `x`, `y` 속성이 없는 객체가 만들어지는 구조였음. 부모가 없는 클래스에서 `super().power = power`를 쓴 코드도 남아 있었음. 부모와 같은 이름을 다시 정의한 것에 "오버로딩"이라고 주석을 단 개념 혼동도 있었음 |
 | **이해한 방법** | 자식에서 `__init__`을 새로 만들고 실행해 `'Dog' object has no attribute 'name'` 에러를 직접 확인. `__dict__`로 `__priv`가 `_Parent__priv`로 저장되는 것을 보고 정리: *"protected를 사용하는 이유: 자식 클래스에서 쉽게 사용할 수 있게 하려고!"*. `C.__mro__`를 돌려 *"C → B → A → object, object는 상속구조의 최종 루트"* 확인 |
 
-### 다형성 (🕒 업로드 예정)
+### 다형성 → [STUDY.md](week_polymorphism/STUDY.md)
 
 | | 내용 |
 |---|---|
@@ -100,7 +100,7 @@ LLM·RAG부터 Python 객체지향, 네트워크, FastAPI 백엔드까지<br>
 | [week_class_object](./week_class_object) | 클래스·객체, 생성자·소멸자, 자원 정리 (`with`) | ✅ |
 | [week_access_control](./week_access_control) | public/protected/private, getter·setter, has-a 관계(ERP 모델) | ✅ |
 | [week_inheritance](./week_inheritance) | 상속과 오버라이딩, RPG 과제 | ✅ |
-| week_polymorphism | 공통 인터페이스로 if-elif 없이 여러 객체 처리 | 🕒 업로드 예정 |
+| [week_polymorphism](./week_polymorphism) | 공통 인터페이스로 if-elif 없이 여러 객체 처리 | ✅ |
 | week_solid_design_pattern | SOLID 원칙과 디자인 패턴 | 🕒 업로드 예정 |
 
 ### ④ 네트워크
