@@ -114,8 +114,8 @@ LLM·RAG부터 Python 객체지향, 네트워크, FastAPI 백엔드까지<br>
 | 폴더 | 내용 | 상태 |
 |---|---|---|
 | [week_fastapi_memo](./week_fastapi_memo) | 첫 FastAPI 서버 → 메모 CRUD → 로그인·세션 → 사용자별 메모 → 예외 처리 (LAB 0~5) | ✅ |
-| week_fastapi_basic | 라우팅, 경로·쿼리 매개변수, Pydantic 요청 검증 | 🕒 업로드 예정 |
-| week_fastapi_mysql | PyMySQL로 회원 관리(v1 한 파일 → v2 계층 분리)와 상품 재고 과제 | 🕒 업로드 예정 |
+| [week_fastapi_basic](./week_fastapi_basic) | 라우팅, 경로·쿼리 매개변수, Pydantic 요청 검증 | ✅ |
+| [week_fastapi_mysql](./week_fastapi_mysql) | PyMySQL로 회원 관리(v1 한 파일 → v2 계층 분리)와 상품 재고 과제 | ✅ |
 | week_sqlalchemy_orm | SQLAlchemy 모델, `Depends` 세션 주입, 입력·조회 패턴 | 🕒 업로드 예정 |
 | [fastapi_basic](./fastapi_basic) | 스레드·Queue 생산자-소비자, FastAPI threadpool, 회원 관리 MySQL | ✅ |
 
@@ -139,6 +139,7 @@ portfolio/
 ├── week_<주제>/
 │   ├── README.md            ← 문제 정의 · 해결 · 설계도 · 정량 성과
 │   ├── STUDY.md             ← 배운 개념 · 실수와 원인 · 퀴즈 기록
+│   ├── NOTES.md             ← 날짜별 수업 정리
 │   └── *.py / *.ipynb       ← 실습 코드
 └── fastapi_basic/           ← FastAPI 심화 실습 (스레드 · MySQL)
 ```
