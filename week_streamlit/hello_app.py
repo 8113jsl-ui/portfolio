@@ -36,7 +36,7 @@ st.write("모델 로딩 시각(캐시라서 바뀌지 않음):", model["loaded_a
 # 봉투 안에서 글자를 칠 때는 아무 일도 안 일어나고,
 # '제출' 버튼(우체통)을 눌러야 그때 한 번 다시 실행돼요.
 with st.form("demo_form"):                          # 여기서부터 봉투 안
-    name = st.text_input("이름")               = st.form_submit_button("제출")         # 이름 쓰는 칸
-    submitted    # 제출 버튼 (누르면 True)
+    name = st.text_input("이름")                    # 이름 쓰는 칸
+    submitted = st.form_submit_button("제출")       # 제출 버튼 (누르면 True)
 if submitted:                                       # 제출했을 때만
     st.success(f"안녕하세요, {name}님!")            # 초록색 인사 상자 보여 주기
