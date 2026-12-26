@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>02-6 특정 class 가 있는 요소만 변경</title>
+    <!--
+      [02] getElementsByClassName() 기본 · 문제 6 (고급)
+      특정 class 가 있는 요소만 변경
+
+      class="tag hot" 처럼 class 가 여러 개인 요소 중, hot 클래스가 들어 있는 요소만 골라 테두리를 빨간색으로 바꾸세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+      <style>
+        .tag.hot { 
+          border: 1px solid yellowgreen;
+        }
+      </style>
+  </head>
+  <body>
+    <span class="tag">CSS</span>
+    <span class="tag hot">JavaScript</span>
+    <span class="tag hot">React</span>
+    <span class="tag">HTML</span>
+
+    <script>
+        // document.querySelectorAll('.tag.hot').forEach(
+        //   (tag) => {
+        //     tag.style.border = '1px solid red';
+        //   }
+        // );
+
+
+        // <!-- 1. querySelectorAll() : CSS와 연동할 때 -->
+        // <!-- 2. getElementsByClassName() : JS만으로 작업할 때 -->
+    </script>
+  </body>
+</html>

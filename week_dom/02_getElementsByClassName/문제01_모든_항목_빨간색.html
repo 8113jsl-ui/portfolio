@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>02-1 모든 항목을 빨간색으로</title>
+    <!--
+      [02] getElementsByClassName() 기본 · 문제 1 (초급)
+      모든 항목을 빨간색으로
+
+      class="item" 인 요소를 모두 선택하고, 글자 색을 빨간색으로 바꾸세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+      <style>
+        .item.redcolor{
+          color: red;
+        }
+      </style>
+  </head>
+  <body>
+    <p class="item">항목 1</p>
+    <p class="item">항목 2</p>
+    <p class="item">항목 3</p>
+
+    <script>
+      // 1. 고전적인 방식
+      // const items = document.getElementsByClassName('item');
+
+      // for (let i = 0; i < items.length; i++) {
+      //   items[i].style.color = 'blue';
+      // }
+
+
+      // 2. 실무 방식
+      document.querySelectorAll('.item').forEach(
+        (item) => {item.classList.add('redcolor')}
+      );
+
+    </script>
+  </body>
+</html>
