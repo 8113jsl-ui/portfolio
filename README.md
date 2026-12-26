@@ -116,8 +116,14 @@ LLM·RAG부터 Python 객체지향, 네트워크, FastAPI 백엔드까지<br>
 | [week_fastapi_memo](./week_fastapi_memo) | 첫 FastAPI 서버 → 메모 CRUD → 로그인·세션 → 사용자별 메모 → 예외 처리 (LAB 0~5) | ✅ |
 | [week_fastapi_basic](./week_fastapi_basic) | 라우팅, 경로·쿼리 매개변수, Pydantic 요청 검증 | ✅ |
 | [week_fastapi_mysql](./week_fastapi_mysql) | PyMySQL로 회원 관리(v1 한 파일 → v2 계층 분리)와 상품 재고 과제 | ✅ |
-| week_sqlalchemy_orm | SQLAlchemy 모델, `Depends` 세션 주입, 입력·조회 패턴 | 🕒 업로드 예정 |
+| [week_sqlalchemy_orm](./week_sqlalchemy_orm) | SQLAlchemy 모델, `Depends` 세션 주입, 입력·조회 패턴 | ✅ |
 | [fastapi_basic](./fastapi_basic) | 스레드·Queue 생산자-소비자, FastAPI threadpool, 회원 관리 MySQL | ✅ |
+
+### ⑥ 프론트엔드
+
+| 폴더 | 내용 | 상태 |
+|---|---|---|
+| [week_dom](./week_dom) | JavaScript로 요소 선택·변경·탐색·생성, 실시간 목록과 고정 목록 비교 (문제 37개) | ✅ |
 
 > 🕒 표시는 매일 순서대로 커밋하고 있는 폴더입니다. 올라가면 링크가 생깁니다.
 
