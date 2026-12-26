@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>06-2 DOM 변경 후 .length 비교</title>
+    <!--
+      [06] HTMLCollection vs NodeList · 문제 2 (중급)
+      DOM 변경 후 .length 비교
+
+      문제 1의 코드를 먼저 작성한 뒤, 아래 코드처럼 <p> 를 하나 추가하고 두 컬렉션의 .length 를 다시 출력하세요. 결과를 예측하고 이유를 주석으로 적어 보세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <p>하나</p>
+    <p>둘</p>
+
+    <script>
+      // 문제 1에서 작성한 코드를 여기에 먼저 작성하세요
+      const collection = document.getElementsByTagName('p');
+      const nodelist = document.querySelectorAll('p');
+
+      const newP = document.createElement("p");
+      newP.textContent = "셋";
+      document.body.appendChild(newP);
+      // newP는 const인데 왜 속성값을 바꿀 수 있나요?
+      // 답 : 주소값을 고정하는 거지, 속성까지 고정하진 않는다.
+
+
+      // 두 컬렉션의 .length 값을 다시 출력하세요
+      console.log(collection.length);
+      console.log(nodelist.length);   // nodelist는 과거 상태를 다시 확인할 수 있음 -> 히스토리 관리 가능
+
+      // 답(예측과 이유):
+      // 3, 2 : HTMLCollection은 실시간 반영되지만 / Nodelist는 정적 컬렉션이라서 반영되지 않는다 (스냅샷, 박제)
+    
+    // HTMLCollection : Live
+    // Nodelist : Static
+    
+    </script>
+  </body>
+</html>
