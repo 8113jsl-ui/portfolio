@@ -49,8 +49,17 @@ class Store:
         self.stock -= 1
         return (order_id, "성공", name)
 
+    def order_fast(self, order_id: int, delay: float) -> tuple:
+        name = threading.current_thread().name
+        with self.lock:
+            if self.stock <= 0:
+                return (order_id, "품절", name)
+            self.stock -= 1
+        time.sleep(delay)  # 재고는 이미 예약했으니 결제는 Lock 밖에서 동시에 처리
+        return (order_id, "성공", name)
 
-def run(use_lock: bool) -> None:
+
+def run(use_lock: bool, fast: bool = False) -> None:
     random.seed(42)                       # 매번 같은 결과가 나오도록 고정 (지우지 마세요)
     delays = [random.uniform(0.1, 0.3) for _ in range(20)]
     store = Store(15)
@@ -61,8 +70,11 @@ def run(use_lock: bool) -> None:
     #   as_completed로 결과를 모아 results 리스트에 저장
     results = []
     with ThreadPoolExecutor(max_workers=5, thread_name_prefix="pool") as executor:
-        futures = [executor.submit(store.order, i, delays[i - 1], use_lock)
-                for i in range(1, 21)]          # 1~20 전부 먼저 제출
+        if fast:
+            futures = [executor.submit(store.order_fast, i, delays[i - 1]) for i in range(1, 21)]
+        else:
+            futures = [executor.submit(store.order, i, delays[i - 1], use_lock)
+                    for i in range(1, 21)]          # 1~20 전부 먼저 제출
         for f in as_completed(futures):             # 그다음 완료되는 순서대로 수집
             results.append(f.result())
             
@@ -83,6 +95,9 @@ run(use_lock=True)
 print()
 print("[2] Lock 없음 (비교용)")
 run(use_lock=False)
+print()
+print("[3] 재고 예약만 Lock")
+run(use_lock=True, fast=True)
 
 
 
