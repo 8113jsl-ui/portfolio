@@ -8,6 +8,7 @@
 #  ✅ 채점 : pytest -v        (14개 모두 PASSED)
 # =====================================================================
 import os
+import threading
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -44,6 +45,7 @@ USERS_DB = {
 #   family : 같은 로그인에서 회전으로 이어진 토큰 묶음 (기기 하나)
 #   reason : None / "rotated"(사용 후 교체됨) / "logout" / "reuse"(재사용 감지로 폐기)
 REFRESH_STORE: dict[str, dict] = {}
+store_lock = threading.RLock()  # 저장소를 훑는 중에 다른 요청이 토큰을 추가하지 못하게 막음
 # REFRESH_STORE에 들어가는 값 -> "refreshR1": {"username": "alice", "family": , "revoked": ~~, "reason": ~~~}
 
 
@@ -86,7 +88,8 @@ def create_refresh_token(username: str, family: str | None = None,   # family가
     
     jti = uuid.uuid4().hex  # jti를 16진수 문자열로 표현
     family = family or uuid.uuid4().hex
-    REFRESH_STORE[jti] = {"username": username, "family": family, "revoked": False, "reason": None}
+    with store_lock:
+        REFRESH_STORE[jti] = {"username": username, "family": family, "revoked": False, "reason": None}
     # jti를 키로, 딕셔너리 REFRESH_STORE에 리프레시 토큰 정보 저장
     
     payload = {
@@ -142,10 +145,11 @@ def revoke_family(family: str, reason: str) -> None:
     # TODO 5: REFRESH_STORE의 모든 기록 중 family가 같고 아직 revoked가 아닌 것을
     #         revoked=True, reason=reason 으로 바꾸기
     
-    for record in REFRESH_STORE.values():   # .values() : 전체 레코드를 훑으며 행 단위로 담아서 검사할 수 있다
-        if record["family"] == family and record["revoked"] == False:
-            record["revoked"] = True
-            record["reason"] = reason
+    with store_lock:
+        for record in REFRESH_STORE.values():   # .values() : 전체 레코드를 훑으며 행 단위로 담아서 검사할 수 있다
+            if record["family"] == family and record["revoked"] == False:
+                record["revoked"] = True
+                record["reason"] = reason
         
             
 
@@ -182,26 +186,27 @@ def refresh(body: RefreshIn):
     #   ⑤ user = USERS_DB.get(payload["sub"]) → None이면 "User not found"
     #   ⑥ return issue_tokens(user, family=record["family"])     ← 같은 family 유지!
     payload = decode_token(body.refresh_token, "refresh")
-    record = REFRESH_STORE.get(payload["jti"])
-    if record is None:
-        raise unauthorized("Invalid refresh token")
+    with store_lock:
+        record = REFRESH_STORE.get(payload["jti"])
+        if record is None:
+            raise unauthorized("Invalid refresh token")
     
-    if record["revoked"]:
-        if record["reason"] == "rotated":
-            revoke_family(record["family"], "reuse")
-            raise unauthorized("Refresh token reuse detected")
-        raise unauthorized("Refresh token revoked")
+        if record["revoked"]:
+            if record["reason"] == "rotated":
+                revoke_family(record["family"], "reuse")
+                raise unauthorized("Refresh token reuse detected")
+            raise unauthorized("Refresh token revoked")
     
-    # family 폐기 처리 전, "revoked" = True / "reason" = "rotated" 
-    record["revoked"], record["reason"] = True, "rotated"   
+        # family 폐기 처리 전, "revoked" = True / "reason" = "rotated" 
+        record["revoked"], record["reason"] = True, "rotated"   
     
-    user = USERS_DB.get(payload["sub"])
-    if user is None:
-        raise unauthorized("User not found")
+        user = USERS_DB.get(payload["sub"])
+        if user is None:
+            raise unauthorized("User not found")
     
-    # 우리가 작업했던 family를 가져와서,
-    # -> 다시 Access Token/Refresh Token 발급
-    return issue_tokens(user, family=record["family"])
+        # 우리가 작업했던 family를 가져와서,
+        # -> 다시 Access Token/Refresh Token 발급
+        return issue_tokens(user, family=record["family"])
     
     
     

@@ -1,6 +1,9 @@
 # =====================================================================
 #  [인증 07] 자동 채점 — pytest -v
 # =====================================================================
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 import jwt
@@ -122,3 +125,38 @@ def test_unknown_jti_rejected():
 def test_tampered_refresh():
     r = do_refresh(login()["refresh_token"] + "x")
     assert r.status_code == 401 and r.json() == {"detail": "Invalid token"}
+
+
+# ---------------------------------------------------------------- 동시 요청
+def test_logout_while_token_is_issued():
+    class SlowRecord(dict):
+        def __getitem__(self, key):
+            if key == "family":
+                t = threading.Thread(target=create_refresh_token, args=("alice",))
+                t.start()
+                t.join(0.2)
+            return super().__getitem__(key)
+
+    token = login()["refresh_token"]
+    REFRESH_STORE["slow"] = SlowRecord(username="bob", family="other", revoked=False, reason=None)
+    try:
+        assert client.post("/logout", json={"refresh_token": token}).status_code == 200
+    finally:
+        del REFRESH_STORE["slow"]
+    assert do_refresh(token).json() == {"detail": "Refresh token revoked"}
+
+
+def test_same_token_refreshed_only_once():
+    class SlowRecord(dict):
+        def __getitem__(self, key):
+            value = super().__getitem__(key)
+            if key == "revoked":
+                time.sleep(0.2)
+            return value
+
+    token = login()["refresh_token"]
+    jti = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])["jti"]
+    REFRESH_STORE[jti] = SlowRecord(REFRESH_STORE[jti])
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        codes = [r.status_code for r in executor.map(do_refresh, [token, token])]
+    assert sorted(codes) == [200, 401]
