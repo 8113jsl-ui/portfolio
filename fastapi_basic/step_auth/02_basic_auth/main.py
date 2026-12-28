@@ -40,7 +40,7 @@ def get_current_username(credentials: HTTPBasicCredentials = Depends(security)) 
     # saved : 저장된 비밀번호
     
     if saved is None or not ok:
-        raise HTTPException(status_code=401, detail="Unauthorized", headers={"WWW-Authentication": "Basic"})
+        raise HTTPException(status_code=401, detail="Unauthorized", headers={"WWW-Authenticate": "Basic"})
     return credentials.username
 
 
