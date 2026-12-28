@@ -39,6 +39,9 @@
         #list li { border: 1px solid #ddd; border-radius: 6px; padding: 10px 12px; }
         #list .name { font-weight: bold; }
         #list .meta { font-size: 13px; color: #666; margin: 4px 0 8px; }
+        #cart-items { list-style: none; padding: 0; }
+        #cart-items li { display: flex; align-items: center; gap: 8px; padding: 4px 12px; }
+        #cart-items .cart-name { flex: 1; }
         #list .empty { grid-column: 1 / -1; text-align: center; color: #999; border: none; }
     </style>
 </head>
@@ -62,6 +65,7 @@
     <p id="summary"></p>
     <ul id="list"></ul>
     <p id="cart">장바구니 0개 · 합계 0원</p>
+    <ul id="cart-items"></ul>
 
 
     <script>
@@ -173,9 +177,32 @@
             if (!e.target.classList.contains('add-btn')) return;
             const id = Number(e.target.dataset.id);                   // data-id="3" → dataset.id 는 문자열 '3'
             const product = products.find(p => p.id === id);          // === 비교이므로 숫자로 변환 필요
-            cart.push(product);
-            const total = cart.reduce((sum, p) => sum + p.price, 0);
-            $('cart').textContent = '장바구니 ' + cart.length + '개 · 합계 ' + won(total);
+            const item = cart.find(p => p.id === id);
+            if (item) item.qty++;
+            else cart.push({ ...product, qty: 1 });
+            renderCart();
+        });
+
+        function renderCart() {
+            const count = cart.reduce((sum, p) => sum + p.qty, 0);
+            const total = cart.reduce((sum, p) => sum + p.price * p.qty, 0);
+            $('cart').textContent = '장바구니 ' + count + '개 · 합계 ' + won(total);
+            $('cart-items').innerHTML = cart.map(p => `
+                <li>
+                    <span class="cart-name">${p.name}</span>
+                    <button data-id="${p.id}" data-step="-1">-</button>
+                    <span class="qty">${p.qty}</span>
+                    <button data-id="${p.id}" data-step="1">+</button>
+                    <span>${won(p.price * p.qty)}</span>
+                </li>`).join('');
+        }
+
+        $('cart-items').addEventListener('click', e => {
+            if (!e.target.dataset.step) return;
+            const index = cart.findIndex(p => p.id === Number(e.target.dataset.id));
+            cart[index].qty += Number(e.target.dataset.step);
+            if (cart[index].qty === 0) cart.splice(index, 1);   // 수량이 0이 되면 목록에서 제거
+            renderCart();
         });
 
         // TODO 7 : 처음 화면 그리기 — render();
