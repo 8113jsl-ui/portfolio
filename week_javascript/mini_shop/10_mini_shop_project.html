@@ -102,7 +102,7 @@
         const SORTERS = {
             'price-asc':  (a, b) => a.price - b.price,
             'price-desc': (a, b) => b.price - a.price,
-            'rating':     (a, b) => b.raing - a.rating || a.price - b.price      // (평점 같으면 가격 낮은 순)
+            'rating':     (a, b) => b.rating - a.rating || a.price - b.price      // (평점 같으면 가격 낮은 순)
         };
 
         // TODO 3 : function getVisibleProducts()
