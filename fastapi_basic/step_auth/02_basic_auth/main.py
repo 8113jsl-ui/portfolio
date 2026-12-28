@@ -32,7 +32,7 @@ def get_current_username(credentials: HTTPBasicCredentials = Depends(security)) 
     saved = USERS.get(credentials.username)  # credentials.username(상자에 담긴 'username')으로 -> USERS에 저장된 비밀번호를 찾겠다.
     ok = secrets.compare_digest(credentials.password.encode("utf-8"),  # utf-8라는 문자열을 encode로 바이트코드로 인코딩해서
                                 (saved or "x" * 16).encode("utf-8"))   # x 16자로 만들어서, 입력한 비밀번호(credentials.password)와 저장된 비밀번호(saved) 비교하라
-    print(f"username={credentials.username!r} | 인증 패스워드: {saved} | 인증 결과: {ok}")
+    print(f"username={credentials.username!r} | 인증 결과: {saved is not None and ok}")
     # (saved or "x" * 16) : saved가 있으면 saved를 쓰고, 없으면 "x" * 16을 씁니다.
     
     
