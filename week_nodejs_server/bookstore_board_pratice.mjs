@@ -129,6 +129,7 @@ app.get('/', (req, res) => {
                   li.remove();
               } else {
                 alert('삭제하지 못했습니다');
+              }
             });
             li.append(button);
             list.append(li);
