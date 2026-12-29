@@ -40,7 +40,7 @@ const PORT = process.env.PORT ?? 3000;
 //          app.get('/api/user', (req, res) => { const { name = 'guest', age = '0' } = req.query; res.json({ name, age: Number(age) }); });
 // ✏️ 여기에 작성
 app.get('/', (req, res) => res.send('헬로 Express'));
-app.get('/user', (req, res) => { const { name = 'guest', age = '0' } = req.query; res.send('[user] name : ' + name + ', age: ' + age); });
+app.get('/user', (req, res) => { const { name = 'guest', age = '0' } = req.query; res.type('text/plain').send('[user] name : ' + name + ', age: ' + age); });
 app.get('/feed', (req, res) => res.send('<ul><li>picture1</li><li>picture2</li><li>picture3</li></ul>'));
 app.get('/api/user', (req, res) => { const { name = 'guest', age = '0' } = req.query; res.json({ name, age: Number(age) }); });
 app.get('/error', (req, res) => { throw new Error('일부러 서버 에러 발생')});
