@@ -242,7 +242,8 @@ def db_get_products(keyword: str = "") -> list:
     #   SELECT ... FROM product WHERE name LIKE %s OR code LIKE %s ORDER BY id DESC
     #   값 튜플 : (like, like)   → cur.fetchall() 반환
     #   ⚠️ "%" 기호를 SQL 문자열에 직접 넣지 말고, 값(like)에 붙여서 %s로 전달!
-    like = f"%{keyword}%"
+    escaped = keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")   # %와 _를 일반 글자로 검색
+    like = f"%{escaped}%"
     
     with get_connection() as conn:
         with conn.cursor() as cur:
