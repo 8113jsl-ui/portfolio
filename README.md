@@ -124,7 +124,7 @@ LLM·RAG부터 Python 객체지향, 네트워크, FastAPI 백엔드까지<br>
 
 | 폴더 | 내용 | 상태 |
 |---|---|---|
-| [week_javascript](./week_javascript) | 클로저, 검색·정렬·장바구니 미니 쇼핑몰, Promise 체이닝 | ✅ |
+| [week_javascript](./week_javascript) | 콜백, 클로저, 검색·정렬·장바구니 미니 쇼핑몰, Promise 체이닝 | ✅ |
 | [week_dom](./week_dom) | JavaScript로 요소 선택·변경·탐색·생성, 실시간 목록과 고정 목록 비교 (문제 37개) | ✅ |
 
 > 🕒 표시는 매일 순서대로 커밋하고 있는 폴더입니다. 올라가면 링크가 생깁니다.
