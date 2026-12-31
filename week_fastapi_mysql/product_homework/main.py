@@ -294,12 +294,14 @@ def db_decrease_stock(product_id: int, quantity: int) -> int:
     return count
 
 
-def db_delete_product(product_id: int) -> None:
+def db_delete_product(product_id: int) -> int:
     # TODO 5-7: DELETE FROM product WHERE id = %s → commit
     with get_connection() as conn:
         with conn.cursor() as cur:
-            cur.execute("DELETE FROM product WHERE id = %s", (product_id, ))
+            cur.execute("DELETE FROM product WHERE id = %s AND stock <= 0", (product_id, ))
+            count = cur.rowcount
         conn.commit()
+    return count
 
 
 # ---------------------------------------------------------------------
@@ -357,10 +359,9 @@ def delete_product(product_id: int) -> None:
     #   ① product = get_product_or_404(product_id)
     #   ② product["stock"] > 0 → 400, "재고가 남아 있는 상품은 삭제할 수 없습니다."
     #   ③ db_delete_product(...)
-    product = get_product_or_404(product_id)
-    if product["stock"] > 0:
+    get_product_or_404(product_id)
+    if db_delete_product(product_id) == 0:
         raise HTTPException(status_code=400, detail="재고가 남아 있는 상품은 삭제할 수 없습니다.")
-    db_delete_product(product_id)
 
 
 # =====================================================================
