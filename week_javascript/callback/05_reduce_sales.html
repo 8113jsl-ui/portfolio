@@ -62,7 +62,7 @@
         //          Object.entries(byCategory).map(([cat, sum]) => cat + ' ' + won(sum)).join(' / ') 로 출력
         // ✏️ 여기에 작성
         const byCategory = orders.reduce((acc, o) => {
-            acc[o.category] = (acc[o.category] || 0 + (o.price * o.qty));
+            acc[o.category] = (acc[o.category] || 0) + (o.price * o.qty);
             return acc;
         }, {});
         
