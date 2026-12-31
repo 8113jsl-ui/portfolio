@@ -76,7 +76,7 @@
         
         // 🤔 생각해 보기
         //   1) 평균을 구하고(map) → 합격자를 고르고(filter) → 이름만 뽑는(map) 과정을 한 줄로 이어 쓸 수 있을까?
-        console.log('합격자 명단 :', students.map(s => ({'name': s.name, 'avg': Math.round((s.kor + s.eng + s.math) / 3 * 10) / 10}))).filter(a => a.avg >= 70).map(a => a.name).join(', ');
+        console.log('합격자 명단 :', students.map(s => ({'name': s.name, 'avg': Math.round((s.kor + s.eng + s.math) / 3 * 10) / 10})).filter(a => a.avg >= 70).map(a => a.name).join(', '));
         //   2) 과목이 10개로 늘어나면 평균 계산 코드를 어떻게 바꾸는 것이 좋을까?
         // ✏️ 1) 
         // ✏️ 2) 
