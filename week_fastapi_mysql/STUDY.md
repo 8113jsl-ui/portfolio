@@ -72,10 +72,12 @@ count = cur.rowcount   # 조건을 만족하지 못하면 0
 > 상품 재고 관리의 `page_change_price`, `page_stock_out`, `page_delete`에서는 `except HTTPException`에 `e.detail`을 썼습니다.
 
 ### 상품 재고 관리
-코드를 읽어 본 범위에서는 업무 규칙 6개가 모두 구현되어 있고, 위 회원 관리의 오류는 보이지 않았습니다. 다만 Postman·브라우저 테스트 기록은 남아 있지 않습니다.
+업무 규칙 6개는 모두 구현되어 있었지만, 테스트를 붙이면서 아래 표의 검색·삭제 오류 2건을 찾아 고쳤습니다. HTML 화면은 `templates/`가 없어 테스트에 넣지 않았습니다.
 
 | 파일 | 증상 | 원인 | 고치는 법 |
 |---|---|---|---|
+| `db_get_products` (수정함) | `%`나 `_`를 검색하면 모든 상품이 나옴 | `LIKE`에서 `%`와 `_`는 아무 글자나 뜻하는 와일드카드 | 검색어의 `%`, `_`, `\` 앞에 `\`를 붙임 |
+| `delete_product` (수정함) | 재고 확인 직후 입고가 들어오면 재고가 있는 상품도 삭제됨 | 확인(`SELECT`)과 삭제(`DELETE`)가 따로 실행됨 | `DELETE`에 `AND stock <= 0` 조건을 넣고 `rowcount`로 판단 (출고와 같은 방식) |
 | product_homework | `/docs` 예시 값이 `"sdfjlakfjslkj"` | `Field(examples=[...])`에 임의 문자열을 넣음 | `examples=["무선 키보드"]`처럼 의미 있는 값 |
 | product_homework | 이 폴더만으로는 HTML 화면이 뜨지 않음 | `templates/`(index, new, detail)가 저장소에 없음 (강사 제공 파일) | 실행할 때 `templates/` 폴더를 함께 둠 |
 

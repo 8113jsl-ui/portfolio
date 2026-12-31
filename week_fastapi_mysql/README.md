@@ -16,6 +16,7 @@
 - 형식 검증은 Pydantic `Field`(정규식, 범위)로 422, 업무 규칙은 업무 로직에서 `HTTPException`(404·409·400)으로 처리했습니다.
 - 상품 코드 중복은 DB의 `UNIQUE` 제약에서 나는 `IntegrityError`를 잡아 409로 바꿨습니다.
 - 출고는 `UPDATE ... SET stock = stock - %s WHERE id = %s AND stock >= %s` **한 문장**으로 처리하고, `cur.rowcount`가 0이면 재고 부족(400)으로 판단했습니다.
+- 삭제도 `DELETE ... WHERE id = %s AND stock <= 0` 한 문장으로 처리해, 재고를 확인한 직후 입고가 들어와도 재고가 남은 상품은 지워지지 않습니다.
 - 모든 SQL 값은 `%s` 자리표시자로 넘겼고, DB 비밀번호는 환경변수 `DB_PASSWORD`로 읽습니다.
 - HTML 폼 처리 뒤에는 `RedirectResponse(..., status_code=303)`로 이동(PRG)하고, 가격·재고 표시는 Jinja2 사용자 정의 필터(`won`, `stock_status`)로 했습니다.
 
@@ -82,7 +83,7 @@ erDiagram
 | 구현한 업무 규칙 | 6개 (코드 형식·중복, 값 범위, 재고 부족 출고, 재고 남은 상품 삭제, 같은 가격, 없는 상품) |
 | 회원 관리 | v1 한 파일 (API 5개 + 화면 6개) → v2 11개 `.py` 파일로 분리 |
 | 사본에서 찾은 오류 | 4건 + 비효율 1건 (최종본에서는 수정됨) → [STUDY.md](STUDY.md#2-막혔던-곳과-실수) |
-| 상품 재고 관리 테스트 기록 | 아직 없음 |
+| 상품 재고 관리 API 테스트 | 15개 통과 (수정 전 코드에서는 4개 실패: 특수문자 검색 3개, 삭제 1개) |
 
 ## 기술 스택
 
@@ -93,6 +94,7 @@ Python, FastAPI, MySQL, PyMySQL, Pydantic, bcrypt, Jinja2
 | 파일 | 내용 |
 |---|---|
 | `product_homework/main.py` | 상품 재고 관리 v1 (한 파일, STEP 1~8) |
+| `product_homework/test_product_api.py` | 상품 API 테스트 (테스트 전용 DB 사용) |
 | `user_v1_v2/v1/main.py` | 회원 관리 v1 (단일 파일) |
 | `user_v1_v2/v2/main.py`, `app/` | 회원 관리 v2 (config · database · schemas · security · crud · services · routers) |
 | `STUDY.md` | 학습 노트: 새로 배운 개념, 사본의 오류, STEP별 작성 기록 |
@@ -111,6 +113,10 @@ $env:DB_PASSWORD = "YOUR_PASSWORD"
 # 상품 재고 관리
 cd product_homework
 uvicorn main:app --reload
+
+# 상품 재고 관리 테스트 (product_homework 폴더에서)
+pip install pytest httpx
+pytest -q
 
 # 회원 관리 v2
 cd user_v1_v2/v2
