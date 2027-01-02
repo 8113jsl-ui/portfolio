@@ -17,7 +17,7 @@ function App() {
   const toggleTodo = (id) => {
     // TODO 2: map을 사용해 id가 같은 항목만 done을 뒤집은 새 객체로 바꾸세요.
     setTodos(todos.map(
-      (todo) => (t.id === id ? {...todo, done: !todo.done} : todo)
+      (todo) => (todo.id === id ? {...todo, done: !todo.done} : todo)
     ))
   };
 
