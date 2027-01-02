@@ -8,7 +8,7 @@ function App() {
     // TODO 1: 폼의 기본 동작(새로고침)을 막으세요.
     e.preventDefault();
     // TODO 2: name이 title인 입력칸의 값을 변수 title에 담으세요.
-    const title = e.target.title.value;
+    const title = e.target.elements.title.value;
     // TODO 3: title이 비어 있으면 message를 '빈값입니다'로 바꾸고 끝내세요.
     if (title.trim() === '') {
       setMessage('빈값입니다');
@@ -17,7 +17,7 @@ function App() {
     // TODO 4: 비어 있지 않으면 message를 '등록: 입력값'으로 바꾸고 입력칸을 비우세요.
     else {
       setMessage(`등록: ${title}`);
-      e.target.title.value = '';
+      e.target.elements.title.value = '';
     }
   };
 
